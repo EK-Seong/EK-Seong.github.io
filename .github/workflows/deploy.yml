@@ -77,7 +77,29 @@ jobs:
       - name: Build Jekyll site
         env:
           JEKYLL_ENV: production
-        run: bundle exec jekyll build --profile
+        run: |
+          # Use one Node process below instead of starting Terser per static file.
+          mv _plugins/terser.rb "$RUNNER_TEMP/terser.rb"
+          bundle exec jekyll build --profile
+      - name: Minify JavaScript
+        run: |
+          npm install --prefix "$RUNNER_TEMP" --no-audit --no-fund terser@5
+          node <<'NODE'
+          const fs = require('node:fs/promises');
+          const { minify } = require(process.env.RUNNER_TEMP + '/node_modules/terser');
+          async function run() {
+            const dir = '_site/assets/js';
+            for (const name of await fs.readdir(dir)) {
+              if (!name.endsWith('.js') || name.endsWith('.min.js')) continue;
+              const file = dir + '/' + name;
+              const { code } = await minify(await fs.readFile(file, 'utf8'), {
+                compress: { drop_console: true }
+              });
+              await fs.writeFile(file, code);
+            }
+          }
+          run().catch(err => { console.error(err); process.exitCode = 1; });
+          NODE
       - name: Purge unused CSS 🧹
         run: |
           npm install -g purgecss
