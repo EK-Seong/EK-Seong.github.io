@@ -59,6 +59,11 @@ on:
       - "!README.md"
   workflow_dispatch:
 
+# Only the newest build for each branch or pull request should publish.
+concurrency:
+  group: deploy-site-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
