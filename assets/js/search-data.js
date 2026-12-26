@@ -74,6 +74,9 @@ ninja.data = [{
           section: "News",},{id: "news-2026-econometric-society-australasia-meeting-esam-website-adelaide-university-australia",
           title: '2026 Econometric Society Australasia Meeting (ESAM) [website], Adelaide University, Australia',
           description: "",
+          section: "News",},{id: "news-2027-korea-s-allied-economic-associations-annual-meeting-korea-university-korea",
+          title: '2027 Korea’s Allied Economic Associations Annual Meeting, Korea University, Korea',
+          description: "",
           section: "News",},{
         id: 'social-email',
         title: 'email',
