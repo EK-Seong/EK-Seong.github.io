@@ -181,6 +181,9 @@ kramdown:
 # Includes & excludes
 include: ["_pages", "_scripts"]
 exclude:
+  # Unused al-folio examples. Restore nbconvert before enabling notebooks.
+  - assets/jupyter/blog.ipynb
+  - assets/js/distillpub/
   - bin/
   - CONTRIBUTING.md
   - CUSTOMIZE.md
